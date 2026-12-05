@@ -1,0 +1,168 @@
+@switch (status()) {
+  @case ('loading') {
+    <div class="jd">
+      <div class="jd__main">
+        <div class="card jd__head">
+          <span class="skeleton" style="height: 28px; width: 60%"></span>
+          <span class="skeleton" style="height: 16px; width: 35%"></span>
+          <span class="skeleton" style="height: 90px"></span>
+        </div>
+      </div>
+    </div>
+  }
+
+  @case ('notFound') {
+    <section class="card jd__state">
+      <h1>{{ 'details.notFoundTitle' | translate }}</h1>
+      <p class="text-muted">{{ 'details.notFoundText' | translate }}</p>
+      <a class="btn btn--primary" routerLink="/">{{ 'notFound.back' | translate }}</a>
+    </section>
+  }
+
+  @case ('error') {
+    <section class="card jd__state">
+      <p>{{ 'errors.UNKNOWN' | translate }}</p>
+      <button type="button" class="btn btn--primary" (click)="retry()">{{ 'common.retry' | translate }}</button>
+    </section>
+  }
+
+  @default {
+    @if (job(); as j) {
+      <div class="jd">
+        <article class="jd__main">
+          @if (j.status === 'Closed') {
+            <div class="jd__banner jd__banner--closed" role="status">{{ 'details.bannerClosed' | translate }}</div>
+          } @else if (j.status === 'Draft') {
+            <div class="jd__banner jd__banner--draft" role="status">{{ 'details.bannerDraft' | translate }}</div>
+          }
+
+          <header class="card jd__head">
+            <div class="jd__top">
+              <app-company-avatar [name]="j.companyName" [size]="56" />
+              <div class="jd__titles">
+                <h1>{{ j.title }}</h1>
+                <p class="text-muted">{{ j.companyName }}</p>
+                <div class="jd__badges">
+                  @if (j.isUrgent) {
+                    <span class="badge badge--urgent">{{ 'common.urgent' | translate }}</span>
+                  }
+                  @if (j.status !== 'Active') {
+                    <span class="badge" [class.badge--warning]="j.status === 'Draft'" [class.badge--danger]="j.status === 'Closed'">
+                      {{ ('enums.jobStatus.' + j.status) | translate }}
+                    </span>
+                  }
+                  <span class="badge badge--primary">{{ ('enums.jobType.' + j.jobType) | translate }}</span>
+                  <span class="badge">{{ ('enums.workMode.' + j.workMode) | translate }}</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="jd__salary">{{ salary() ?? ('details.noSalary' | translate) }}</p>
+
+            <dl class="jd__facts">
+              <div>
+                <dt>{{ 'details.location' | translate }}</dt>
+                <dd>{{ j.city }}, {{ j.country }}</dd>
+              </div>
+              <div>
+                <dt>{{ 'details.experience' | translate }}</dt>
+                <dd>
+                  {{ ('enums.experienceLevel.' + j.experienceLevel) | translate }}
+                  @if (years(); as y) {
+                    ({{ 'jobs.yearsRange' | translate: { range: y } }})
+                  }
+                </dd>
+              </div>
+              <div>
+                <dt>{{ 'details.category' | translate }}</dt>
+                <dd>{{ ('enums.category.' + j.category) | translate }}</dd>
+              </div>
+              <div>
+                <dt>{{ 'details.posted' | translate }}</dt>
+                <dd>{{ j.postedAt | date: 'mediumDate' : undefined : language.lang() }} · {{ j.postedAt | relativeTime }}</dd>
+              </div>
+              <div>
+                <dt>{{ 'details.expires' | translate }}</dt>
+                <dd>{{ j.expiresAt | date: 'mediumDate' : 'UTC' : language.lang() }}</dd>
+              </div>
+              <div>
+                <dt>{{ 'details.views' | translate }}</dt>
+                <dd>{{ j.viewsCount }}</dd>
+              </div>
+              <div>
+                <dt>{{ 'details.applicants' | translate }}</dt>
+                <dd>{{ j.applicantsCount }}</dd>
+              </div>
+            </dl>
+
+            <div class="jd__actions">
+              @switch (view()) {
+                @case ('admin') {
+                  <button type="button" class="btn btn--danger" (click)="deleteJob()">{{ 'common.delete' | translate }}</button>
+                }
+                @case ('owner') {
+                  <a class="btn btn--primary" routerLink="/applications" [queryParams]="{ tab: 'received', job: j.id }">
+                    {{ 'details.viewApplicants' | translate: { count: j.applicantsCount } }}
+                  </a>
+                  <a class="btn btn--outline" [routerLink]="['/my-jobs', j.id, 'edit']">{{ 'common.edit' | translate }}</a>
+                  <button type="button" class="btn btn--danger" (click)="deleteJob()">{{ 'common.delete' | translate }}</button>
+                }
+                @case ('applied') {
+                  <button type="button" class="btn btn--primary" disabled>{{ 'details.alreadyApplied' | translate }}</button>
+                  <button type="button" class="btn btn--outline" [attr.aria-pressed]="saved()" (click)="toggleSave()">
+                    {{ (saved() ? 'jobs.unsave' : 'jobs.save') | translate }}
+                  </button>
+                }
+                @default {
+                  <button type="button" class="btn btn--primary" (click)="apply()">{{ 'common.apply' | translate }}</button>
+                  <button type="button" class="btn btn--outline" [attr.aria-pressed]="saved()" (click)="toggleSave()">
+                    {{ (saved() ? 'jobs.unsave' : 'jobs.save') | translate }}
+                  </button>
+                }
+              }
+              <button type="button" class="btn btn--ghost" (click)="copyLink()">{{ 'details.copyLink' | translate }}</button>
+            </div>
+          </header>
+
+          <section class="card jd__section">
+            <h2>{{ 'details.description' | translate }}</h2>
+            <p class="jd__text">{{ j.description }}</p>
+          </section>
+
+          @if (j.requirements) {
+            <section class="card jd__section">
+              <h2>{{ 'details.requirements' | translate }}</h2>
+              <p class="jd__text">{{ j.requirements }}</p>
+            </section>
+          }
+
+          <section class="card jd__section">
+            <h2>{{ 'details.postedBy' | translate }}</h2>
+            <p>{{ j.postedByName }}</p>
+          </section>
+        </article>
+
+        <aside class="jd__side">
+          <section class="card jd__section">
+            <h2>{{ 'details.similar' | translate }}</h2>
+            @for (s of similar(); track s.id) {
+              <app-job-card [job]="s" [compact]="true" />
+            } @empty {
+              <p class="text-muted">{{ 'details.noSimilar' | translate }}</p>
+            }
+          </section>
+        </aside>
+      </div>
+
+      @if (view() === 'apply') {
+        <app-apply-dialog
+          [jobId]="j.id"
+          [jobTitle]="j.title"
+          [open]="applyOpen()"
+          (closed)="applyOpen.set(false)"
+          (applied)="onApplied()"
+        />
+      }
+    }
+  }
+}

@@ -1,0 +1,100 @@
+<div class="find">
+  <!-- Hero -->
+  <section class="hero">
+    <h1>{{ 'home.heroTitle' | translate }}</h1>
+    <p>{{ 'home.heroSubtitle' | translate }}</p>
+    <form class="hero__search" (submit)="$event.preventDefault(); submitSearch()">
+      <input
+        class="input"
+        type="search"
+        name="search"
+        autocomplete="off"
+        [value]="searchText()"
+        [placeholder]="'home.searchPlaceholder' | translate"
+        [attr.aria-label]="'common.search' | translate"
+        (input)="onSearchInput($event)"
+      />
+      <button type="submit" class="btn btn--primary btn--lg">{{ 'common.search' | translate }}</button>
+    </form>
+  </section>
+
+  <div class="find__layout">
+    @if (drawerOpen()) {
+      <div class="find__backdrop" (click)="drawerOpen.set(false)"></div>
+    }
+
+    <!-- Filters (a slide-over drawer on mobile) -->
+    <aside class="find__filters" [class.is-open]="drawerOpen()" [attr.aria-label]="'filters.title' | translate">
+      <button type="button" class="icon-btn find__close" [attr.aria-label]="'common.close' | translate" (click)="drawerOpen.set(false)">×</button>
+      <app-filters-panel [filters]="filters()" [counts]="counts()" (patch)="updateFilters($event)" (cleared)="clearAll()" />
+    </aside>
+
+    <!-- Results -->
+    <section class="find__content" [attr.aria-busy]="status() === 'loading'">
+      <div class="find__bar">
+        @if (result(); as r) {
+          <h2 class="find__count">{{ 'jobs.count' | translate: { count: r.totalCount } }}</h2>
+        } @else {
+          <span></span>
+        }
+        <button type="button" class="btn btn--outline btn--sm find__filterBtn" (click)="drawerOpen.set(true)">
+          {{ 'filters.title' | translate }}@if (activeCount() > 0) { ({{ activeCount() }}) }
+        </button>
+      </div>
+
+      @switch (status()) {
+        @case ('loading') {
+          <div class="find__list">
+            @for (n of [1, 2, 3, 4]; track n) {
+              <div class="card find__skeleton">
+                <span class="skeleton" style="width: 48px; height: 48px; border-radius: 50%"></span>
+                <div style="flex: 1; display: grid; gap: 8px">
+                  <span class="skeleton" style="height: 16px; width: 55%"></span>
+                  <span class="skeleton" style="height: 12px; width: 30%"></span>
+                  <span class="skeleton" style="height: 12px; width: 70%"></span>
+                </div>
+              </div>
+            }
+          </div>
+        }
+
+        @case ('error') {
+          <div class="card find__state">
+            <p>{{ 'errors.UNKNOWN' | translate }}</p>
+            <button type="button" class="btn btn--primary" (click)="retry()">{{ 'common.retry' | translate }}</button>
+          </div>
+        }
+
+        @default {
+          @if (result(); as r) {
+            @if (r.items.length === 0) {
+              <div class="card find__state">
+                <h3>{{ 'jobs.empty' | translate }}</h3>
+                <button type="button" class="btn btn--primary" (click)="clearAll()">{{ 'common.clearFilters' | translate }}</button>
+              </div>
+            } @else {
+              <div class="find__list">
+                @for (job of r.items; track job.id) {
+                  <app-job-card [job]="job" (saveToggle)="toggleSave($event)" (deleteRequested)="deleteJob($event)" />
+                }
+              </div>
+
+              <app-pagination
+                [page]="filters().page ?? 1"
+                [pageSize]="r.pageSize"
+                [totalCount]="r.totalCount"
+                (pageChange)="updateFilters({ page: $event })"
+                (pageSizeChange)="updateFilters({ pageSize: $event, page: 1 })"
+              />
+            }
+          }
+        }
+      }
+    </section>
+
+    <!-- Right panel -->
+    <aside class="find__side">
+      <app-side-panel [counts]="counts()" [selectedCategory]="filters().category" (categoryPicked)="pickCategory($event)" />
+    </aside>
+  </div>
+</div>

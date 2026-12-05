@@ -1,0 +1,177 @@
+[
+  {
+    "userEmail": "nino.beridze@example.com",
+    "jobRef": "J10",
+    "savedDaysAgo": 1
+  },
+  {
+    "userEmail": "nino.beridze@example.com",
+    "jobRef": "J17",
+    "savedDaysAgo": 2
+  },
+  {
+    "userEmail": "nino.beridze@example.com",
+    "jobRef": "J18",
+    "savedDaysAgo": 2
+  },
+  {
+    "userEmail": "nino.beridze@example.com",
+    "jobRef": "J29",
+    "savedDaysAgo": 1
+  },
+  {
+    "userEmail": "giorgi.kapanadze@example.com",
+    "jobRef": "J01",
+    "savedDaysAgo": 3
+  },
+  {
+    "userEmail": "giorgi.kapanadze@example.com",
+    "jobRef": "J11",
+    "savedDaysAgo": 1
+  },
+  {
+    "userEmail": "giorgi.kapanadze@example.com",
+    "jobRef": "J24",
+    "savedDaysAgo": 2
+  },
+  {
+    "userEmail": "mariam.lomidze@example.com",
+    "jobRef": "J02",
+    "savedDaysAgo": 1
+  },
+  {
+    "userEmail": "mariam.lomidze@example.com",
+    "jobRef": "J14",
+    "savedDaysAgo": 2
+  },
+  {
+    "userEmail": "mariam.lomidze@example.com",
+    "jobRef": "J33",
+    "savedDaysAgo": 2
+  },
+  {
+    "userEmail": "mariam.lomidze@example.com",
+    "jobRef": "J34",
+    "savedDaysAgo": 3
+  },
+  {
+    "userEmail": "davit.gelashvili@example.com",
+    "jobRef": "J03",
+    "savedDaysAgo": 4
+  },
+  {
+    "userEmail": "davit.gelashvili@example.com",
+    "jobRef": "J10",
+    "savedDaysAgo": 1
+  },
+  {
+    "userEmail": "davit.gelashvili@example.com",
+    "jobRef": "J21",
+    "savedDaysAgo": 2
+  },
+  {
+    "userEmail": "davit.gelashvili@example.com",
+    "jobRef": "J40",
+    "savedDaysAgo": 3
+  },
+  {
+    "userEmail": "ana.tsiklauri@example.com",
+    "jobRef": "J01",
+    "savedDaysAgo": 2
+  },
+  {
+    "userEmail": "ana.tsiklauri@example.com",
+    "jobRef": "J06",
+    "savedDaysAgo": 3
+  },
+  {
+    "userEmail": "ana.tsiklauri@example.com",
+    "jobRef": "J29",
+    "savedDaysAgo": 1
+  },
+  {
+    "userEmail": "ana.tsiklauri@example.com",
+    "jobRef": "J36",
+    "savedDaysAgo": 5
+  },
+  {
+    "userEmail": "sandro.kiknadze@example.com",
+    "jobRef": "J02",
+    "savedDaysAgo": 1
+  },
+  {
+    "userEmail": "sandro.kiknadze@example.com",
+    "jobRef": "J31",
+    "savedDaysAgo": 4
+  },
+  {
+    "userEmail": "sandro.kiknadze@example.com",
+    "jobRef": "J27",
+    "savedDaysAgo": 1
+  },
+  {
+    "userEmail": "sandro.kiknadze@example.com",
+    "jobRef": "J29",
+    "savedDaysAgo": 2
+  },
+  {
+    "userEmail": "mariami.gogoladze@example.com",
+    "jobRef": "J26",
+    "savedDaysAgo": 1
+  },
+  {
+    "userEmail": "mariami.gogoladze@example.com",
+    "jobRef": "J49",
+    "savedDaysAgo": 2
+  },
+  {
+    "userEmail": "mariami.gogoladze@example.com",
+    "jobRef": "J46",
+    "savedDaysAgo": 1
+  },
+  {
+    "userEmail": "keti.abashidze@example.com",
+    "jobRef": "J11",
+    "savedDaysAgo": 1
+  },
+  {
+    "userEmail": "keti.abashidze@example.com",
+    "jobRef": "J31",
+    "savedDaysAgo": 3
+  },
+  {
+    "userEmail": "keti.abashidze@example.com",
+    "jobRef": "J33",
+    "savedDaysAgo": 2
+  },
+  {
+    "userEmail": "tamar.khutsishvili@example.com",
+    "jobRef": "J46",
+    "savedDaysAgo": 2
+  },
+  {
+    "userEmail": "tamar.khutsishvili@example.com",
+    "jobRef": "J28",
+    "savedDaysAgo": 4
+  },
+  {
+    "userEmail": "irakli.tabatadze@example.com",
+    "jobRef": "J18",
+    "savedDaysAgo": 1
+  },
+  {
+    "userEmail": "irakli.tabatadze@example.com",
+    "jobRef": "J20",
+    "savedDaysAgo": 6
+  },
+  {
+    "userEmail": "salome.janelidze@example.com",
+    "jobRef": "J10",
+    "savedDaysAgo": 2
+  },
+  {
+    "userEmail": "salome.janelidze@example.com",
+    "jobRef": "J48",
+    "savedDaysAgo": 3
+  }
+]

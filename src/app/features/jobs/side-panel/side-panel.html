@@ -1,0 +1,76 @@
+<div class="sp">
+  <!-- Urgent jobs -->
+  <section class="card sp__box">
+    <h2 class="sp__title">{{ 'side.urgent' | translate }}</h2>
+    @if (urgent(); as list) {
+      @for (job of list; track job.id) {
+        <app-job-card [job]="job" [compact]="true" />
+      } @empty {
+        <p class="text-muted">{{ 'side.empty' | translate }}</p>
+      }
+    } @else {
+      <span class="skeleton" style="height: 56px"></span>
+      <span class="skeleton" style="height: 56px"></span>
+    }
+  </section>
+
+  <!-- Most popular -->
+  <section class="card sp__box">
+    <h2 class="sp__title">{{ 'side.popular' | translate }}</h2>
+    @if (popular(); as list) {
+      @for (job of list; track job.id) {
+        <app-job-card [job]="job" [compact]="true" />
+      } @empty {
+        <p class="text-muted">{{ 'side.empty' | translate }}</p>
+      }
+    } @else {
+      <span class="skeleton" style="height: 56px"></span>
+      <span class="skeleton" style="height: 56px"></span>
+    }
+  </section>
+
+  <!-- Browse by category -->
+  <section class="card sp__box">
+    <h2 class="sp__title">{{ 'side.categories' | translate }}</h2>
+    <div class="sp__chips">
+      @for (c of categories; track c) {
+        <button
+          type="button"
+          class="sp__chip"
+          [class.is-active]="selectedCategory() === c"
+          [attr.aria-pressed]="selectedCategory() === c"
+          (click)="categoryPicked.emit(c)"
+        >
+          {{ ('enums.category.' + c) | translate }}
+          @if (counts(); as k) {
+            <span class="sp__n">{{ k.categories[c] ?? 0 }}</span>
+          }
+        </button>
+      }
+    </div>
+  </section>
+
+  <!-- My activity (logged-in, non-admin) -->
+  @if (showActivity) {
+    <section class="card sp__box">
+      <h2 class="sp__title">{{ 'side.activity' | translate }}</h2>
+      @if (activity(); as a) {
+        <a class="sp__stat" routerLink="/applications">
+          <span>{{ 'side.applicationsSent' | translate }}</span><strong>{{ a.candidateStats.totalApplications }}</strong>
+        </a>
+        <a class="sp__stat" routerLink="/saved">
+          <span>{{ 'side.jobsSaved' | translate }}</span><strong>{{ a.candidateStats.savedJobsCount }}</strong>
+        </a>
+        <a class="sp__stat" routerLink="/my-jobs">
+          <span>{{ 'side.myJobs' | translate }}</span><strong>{{ a.employerStats.totalJobs }}</strong>
+        </a>
+        <a class="sp__stat" routerLink="/my-jobs">
+          <span>{{ 'side.totalViews' | translate }}</span><strong>{{ a.employerStats.totalViews }}</strong>
+        </a>
+      } @else {
+        <span class="skeleton" style="height: 20px"></span>
+        <span class="skeleton" style="height: 20px"></span>
+      }
+    </section>
+  }
+</div>

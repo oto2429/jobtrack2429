@@ -1,0 +1,88 @@
+<dialog #dlg class="ad" (cancel)="onCancel($event)" (click)="onBackdrop($event)">
+  <form class="ad__box" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <header class="ad__head">
+      <h2>{{ 'apply.title' | translate: { title: jobTitle() } }}</h2>
+      <button type="button" class="icon-btn" [attr.aria-label]="'common.close' | translate" (click)="closed.emit()">×</button>
+    </header>
+
+    @if (banner(); as message) {
+      <div class="ad__banner" role="alert">{{ message }}</div>
+    }
+
+    <div class="ad__grid">
+      <div class="field">
+        <label class="field__label" for="ap-first">{{ 'auth.firstName' | translate }}</label>
+        <input id="ap-first" class="input" type="text" formControlName="firstName" autocomplete="given-name" />
+        <app-field-error [control]="form.controls.firstName" />
+      </div>
+      <div class="field">
+        <label class="field__label" for="ap-last">{{ 'auth.lastName' | translate }}</label>
+        <input id="ap-last" class="input" type="text" formControlName="lastName" autocomplete="family-name" />
+        <app-field-error [control]="form.controls.lastName" />
+      </div>
+      <div class="field">
+        <label class="field__label" for="ap-email">{{ 'auth.email' | translate }}</label>
+        <input id="ap-email" class="input" type="email" formControlName="email" autocomplete="email" />
+        <app-field-error [control]="form.controls.email" />
+      </div>
+      <div class="field">
+        <label class="field__label" for="ap-phone">{{ 'apply.phone' | translate }}</label>
+        <input id="ap-phone" class="input" type="tel" formControlName="phone" autocomplete="tel" />
+        <app-field-error [control]="form.controls.phone" />
+      </div>
+      <div class="field">
+        <label class="field__label" for="ap-years">{{ 'apply.years' | translate }}</label>
+        <input id="ap-years" class="input" type="number" min="0" max="60" formControlName="yearsOfExperience" />
+        <app-field-error [control]="form.controls.yearsOfExperience" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="ap-motivation">{{ 'apply.motivation' | translate }}</label>
+      <textarea id="ap-motivation" class="textarea" rows="6" formControlName="motivation" [placeholder]="'apply.motivationHint' | translate"></textarea>
+      <div class="ad__row">
+        <app-field-error [control]="form.controls.motivation" />
+        <span class="field__hint ad__counter" [class.is-over]="motivationLength() > motivationMax">{{ motivationLength() }} / {{ motivationMax }}</span>
+      </div>
+    </div>
+
+    <!-- CV (optional) -->
+    <div class="field">
+      <span class="field__label">{{ 'apply.cv' | translate }}</span>
+      <input #fileInput class="visually-hidden" type="file" tabindex="-1" [accept]="extensions" (change)="onFileChosen($event)" />
+
+      @if (file(); as f) {
+        <div class="ad__file">
+          <span class="ad__fileName">{{ f.name }}</span>
+          <span class="text-muted">{{ formatBytes(f.size) }}</span>
+          <button type="button" class="btn btn--ghost btn--sm" (click)="removeFile()">{{ 'apply.removeFile' | translate }}</button>
+        </div>
+      } @else {
+        <button
+          type="button"
+          class="ad__drop"
+          [class.is-dragging]="dragging()"
+          (click)="chooseFile()"
+          (dragover)="onDragOver($event)"
+          (dragleave)="dragging.set(false)"
+          (drop)="onDrop($event)"
+        >
+          <span>{{ 'apply.drop' | translate }}</span>
+          <span class="field__hint">{{ 'apply.cvRules' | translate }}</span>
+        </button>
+      }
+
+      @if (fileErrorKey(); as key) {
+        <span class="field__error" role="alert">{{ key | translate }}</span>
+      }
+      @if (fileServerError(); as text) {
+        <span class="field__error" role="alert">{{ text }}</span>
+      }
+    </div>
+
+    <footer class="ad__actions">
+      <button type="button" class="btn btn--outline" [disabled]="submitting()" (click)="closed.emit()">{{ 'common.cancel' | translate }}</button>
+      <button type="submit" class="btn btn--primary" [disabled]="submitting()">{{ 'apply.submit' | translate }}</button>
+    </footer>
+  </form>
+</dialog>

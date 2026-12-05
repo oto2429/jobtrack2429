@@ -1,0 +1,29 @@
+:host { display: block; }
+
+.jc {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  cursor: pointer;
+
+  &--compact { padding: var(--space-3); gap: var(--space-3); box-shadow: none; }
+  &.is-dimmed { opacity: 0.6; }
+
+  &__main { flex: 1; min-width: 0; display: grid; gap: 6px; }
+  &__head { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+  &__title { font-weight: 700; font-size: var(--text-md); color: var(--color-text); overflow-wrap: anywhere; }
+  &__company { font-size: var(--text-sm); }
+  &__meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  &__time { font-size: var(--text-xs); }
+  &__foot { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); font-size: var(--text-sm); }
+  &__salary { color: var(--color-text); }
+  &__actions { display: flex; align-items: center; gap: var(--space-2); flex: none; }
+}
+
+.icon-btn.is-saved { color: var(--color-primary); border-color: var(--color-primary); background: var(--color-primary-soft); }
+
+@media (max-width: 600px) {
+  .jc:not(.jc--compact) { flex-wrap: wrap; }
+  .jc__actions { width: 100%; justify-content: flex-end; }
+}

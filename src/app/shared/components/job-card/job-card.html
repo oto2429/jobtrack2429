@@ -1,0 +1,72 @@
+<article
+  class="card jc"
+  [class.card--interactive]="!compact()"
+  [class.jc--compact]="compact()"
+  [class.is-dimmed]="job().status === 'Closed'"
+  (click)="open($event)"
+>
+  <app-company-avatar [name]="job().companyName" [size]="compact() ? 36 : 48" />
+
+  <div class="jc__main">
+    <div class="jc__head">
+      <a class="jc__title" [routerLink]="link()">{{ job().title }}</a>
+      @if (job().isUrgent) {
+        <span class="badge badge--urgent">{{ 'common.urgent' | translate }}</span>
+      }
+      @if (job().status !== 'Active') {
+        <span class="badge" [class.badge--warning]="job().status === 'Draft'" [class.badge--danger]="job().status === 'Closed'">
+          {{ ('enums.jobStatus.' + job().status) | translate }}
+        </span>
+      }
+    </div>
+
+    <div class="jc__company text-muted">{{ job().companyName }}</div>
+
+    @if (!compact()) {
+      <div class="jc__meta">
+        <span class="badge badge--primary">{{ ('enums.jobType.' + job().jobType) | translate }}</span>
+        @if (years(); as y) {
+          <span class="badge">{{ 'jobs.yearsRange' | translate: { range: y } }}</span>
+        } @else {
+          <span class="badge">{{ ('enums.experienceLevel.' + job().experienceLevel) | translate }}</span>
+        }
+        <span class="badge">{{ job().city }}</span>
+        <span class="badge">{{ ('enums.workMode.' + job().workMode) | translate }}</span>
+        <span class="text-muted jc__time">{{ job().postedAt | relativeTime }}</span>
+      </div>
+    }
+
+    <div class="jc__foot">
+      @if (salary(); as s) {
+        <strong class="jc__salary">{{ s }}</strong>
+      }
+      @if (!compact()) {
+        <span class="text-muted">{{ 'jobs.applied' | translate: { count: job().applicantsCount } }}</span>
+      }
+    </div>
+  </div>
+
+  @if (!compact()) {
+    <div class="jc__actions">
+      @if (auth.isAdmin()) {
+        <button type="button" class="btn btn--danger btn--sm" (click)="remove($event)">{{ 'common.delete' | translate }}</button>
+      } @else {
+        <button
+          type="button"
+          class="icon-btn"
+          [attr.aria-pressed]="job().isSaved"
+          [attr.aria-label]="(job().isSaved ? 'jobs.unsave' : 'jobs.save') | translate"
+          [class.is-saved]="job().isSaved"
+          (click)="save($event)"
+        >
+          <svg viewBox="0 0 24 24" [attr.fill]="job().isSaved ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 3h12v18l-6-4-6 4z" />
+          </svg>
+        </button>
+        @if (canApply()) {
+          <button type="button" class="btn btn--primary btn--sm" (click)="apply($event)">{{ 'common.apply' | translate }}</button>
+        }
+      }
+    </div>
+  }
+</article>

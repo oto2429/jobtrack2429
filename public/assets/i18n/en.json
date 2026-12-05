@@ -1,0 +1,274 @@
+{
+  "app": {
+    "name": "JobTrack"
+  },
+  "nav": {
+    "findWork": "Find Work",
+    "saved": "Saved",
+    "applications": "Applications",
+    "myJobs": "My Jobs",
+    "profile": "Profile",
+    "admin": "Admin",
+    "postJob": "Post a job",
+    "logIn": "Log in",
+    "signUp": "Sign up",
+    "logOut": "Log out",
+    "openMenu": "Open menu",
+    "userMenu": "Account menu"
+  },
+  "common": {
+    "search": "Search",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "retry": "Retry",
+    "loading": "Loading...",
+    "clearAll": "Clear all",
+    "clearFilters": "Clear filters",
+    "back": "Back",
+    "apply": "Apply Now",
+    "urgent": "Urgent",
+    "yes": "Yes",
+    "no": "No",
+    "prev": "Previous",
+    "next": "Next"
+  },
+  "theme": {
+    "toggle": "Switch theme",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "lang": {
+    "switch": "Language",
+    "ka": "ქართული",
+    "en": "English"
+  },
+  "home": {
+    "heroTitle": "Find your dream job here!",
+    "heroSubtitle": "Search jobs by title, company or keyword.",
+    "searchPlaceholder": "Job title, company or keyword"
+  },
+  "demo": {
+    "title": "Phase 0 check",
+    "enums": "Enum labels",
+    "date": "Date in the active language",
+    "inputLabel": "Sample input",
+    "skeleton": "Skeleton loader"
+  },
+  "enums": {
+    "jobType": {
+      "FullTime": "Full-time",
+      "PartTime": "Part-time",
+      "Contract": "Contract",
+      "Internship": "Internship"
+    },
+    "workMode": {
+      "OnSite": "On-site",
+      "Remote": "Remote",
+      "Hybrid": "Hybrid"
+    },
+    "experienceLevel": {
+      "Entry": "Entry",
+      "Intermediate": "Intermediate",
+      "Expert": "Expert"
+    },
+    "jobStatus": {
+      "Draft": "Draft",
+      "Active": "Active",
+      "Closed": "Closed"
+    },
+    "category": {
+      "ITSoftware": "IT & Software",
+      "Design": "Design",
+      "Marketing": "Marketing",
+      "Finance": "Finance",
+      "Sales": "Sales",
+      "CustomerSupport": "Customer Support",
+      "HumanResources": "Human Resources",
+      "Education": "Education",
+      "Healthcare": "Healthcare",
+      "Engineering": "Engineering",
+      "Logistics": "Logistics",
+      "Hospitality": "Hospitality"
+    },
+    "currency": {
+      "USD": "US Dollar",
+      "GEL": "Georgian Lari",
+      "EUR": "Euro"
+    },
+    "userRole": {
+      "User": "User",
+      "Admin": "Administrator"
+    },
+    "sortBy": {
+      "newest": "Newest",
+      "salary": "Salary",
+      "applicants": "Most applicants"
+    }
+  },
+  "errors": {
+    "VALIDATION_ERROR": "Some fields are invalid. Please check the form.",
+    "INVALID_CREDENTIALS": "Incorrect email or password.",
+    "EMAIL_NOT_CONFIRMED": "Your email is not confirmed. We sent you a new code.",
+    "INVALID_CODE": "The code is incorrect.",
+    "CODE_EXPIRED": "The code has expired.",
+    "TOO_MANY_ATTEMPTS": "Too many attempts.",
+    "EMAIL_ALREADY_CONFIRMED": "This email is already confirmed.",
+    "JOB_NOT_FOUND": "This job was not found.",
+    "NOT_JOB_OWNER": "You are not the author of this job.",
+    "JOB_ALREADY_CLOSED": "This job is already closed.",
+    "ALREADY_APPLIED": "You have already applied to this job.",
+    "CANNOT_APPLY_OWN_JOB": "You cannot apply to your own job.",
+    "JOB_NOT_ACCEPTING_APPLICATIONS": "This job is no longer accepting applications.",
+    "CV_ACCESS_DENIED": "You do not have access to this CV.",
+    "CV_NOT_ATTACHED": "This application has no CV attached.",
+    "CV_FILE_NOT_FOUND": "The CV file was not found.",
+    "APPLICATION_NOT_FOUND": "Application not found.",
+    "NOT_APPLICATION_OWNER": "This application is not yours.",
+    "INVALID_CURRENT_PASSWORD": "The current password is incorrect.",
+    "ADMIN_CANNOT_BE_DELETED": "An administrator cannot be deleted.",
+    "USER_NOT_FOUND": "User not found.",
+    "UNKNOWN": "Something went wrong. Please try again.",
+    "NETWORK": "Cannot reach the server. Check your connection."
+  },
+  "validation": {
+    "required": "This field is required",
+    "email": "Enter a valid email address",
+    "minlength": "At least {{requiredLength}} characters",
+    "maxlength": "At most {{requiredLength}} characters",
+    "min": "The minimum value is {{min}}",
+    "max": "The maximum value is {{max}}",
+    "pattern": "The format is not valid",
+    "passwordRules": "At least 8 characters, with an uppercase letter, a lowercase letter and a digit",
+    "passwordMismatch": "Passwords do not match",
+    "futureDate": "The date must be in the future",
+    "salaryRange": "Maximum salary cannot be less than the minimum",
+    "yearsRange": "Maximum years cannot be less than the minimum",
+    "fileType": "Only PDF, DOC and DOCX files are allowed",
+    "fileSize": "The file is larger than 5 MB"
+  },
+  "toast": {
+    "close": "Close"
+  },
+  "placeholder": {
+    "comingSoon": "This page is built in a later phase."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Back to jobs"
+  },
+  "jobs": {
+    "count": "{{count}} jobs",
+    "empty": "No jobs match your filters",
+    "applied": "{{count}} Applied",
+    "pageOf": "Page {{page}} of {{total}}",
+    "yearsRange": "{{range}} Year",
+    "save": "Save job",
+    "unsave": "Remove from saved",
+    "savedToast": "Job saved",
+    "unsavedToast": "Removed from saved",
+    "deleteTitle": "Delete this job?",
+    "deleteText": "“{{title}}” will be deleted permanently.",
+    "deletedToast": "Job deleted"
+  },
+  "auth": {
+    "bannerPage": "Authorization is required to open this page. Please log in or sign up.",
+    "bannerAction": "Please log in to continue.",
+    "sessionExpired": "Your session has expired. Please log in again.",
+    "noAccess": "You do not have access to this page.",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "loginTitle": "Log in",
+    "registerTitle": "Create your account",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "showPassword": "Show",
+    "hidePassword": "Hide",
+    "rule8": "8+ characters",
+    "ruleUpper": "Uppercase letter",
+    "ruleLower": "Lowercase letter",
+    "ruleDigit": "Digit",
+    "registered": "Account created. Enter the code we emailed you.",
+    "verifyTitle": "Confirm your email",
+    "verifyText": "We sent a 6-digit code to {{email}}. It is valid for 15 minutes.",
+    "digitLabel": "Digit {{n}}",
+    "confirm": "Confirm",
+    "resend": "Resend code",
+    "resendIn": "Resend in {{seconds}} s",
+    "resendNeedPassword": "To get a new code, go back to the login page and log in again.",
+    "codeSent": "A new code was sent to your email.",
+    "backToLogin": "Back to login"
+  },
+  "filters": {
+    "title": "Filters",
+    "salary": "Salary",
+    "min": "Min",
+    "max": "Max",
+    "jobType": "Job type",
+    "experience": "Experience level",
+    "workMode": "Work mode",
+    "category": "Category",
+    "city": "City",
+    "cityPlaceholder": "e.g. Tbilisi",
+    "urgentOnly": "Urgent only",
+    "sortBy": "Sort by"
+  },
+  "pager": {
+    "label": "Pagination",
+    "pageSize": "Per page",
+    "page": "Page {{n}}"
+  },
+  "side": {
+    "urgent": "Urgent jobs",
+    "popular": "Most popular",
+    "categories": "Browse by category",
+    "activity": "My activity",
+    "applicationsSent": "Applications sent",
+    "jobsSaved": "Jobs saved",
+    "myJobs": "My jobs",
+    "totalViews": "Total views",
+    "empty": "Nothing here yet"
+  },
+  "details": {
+    "notFoundTitle": "Job not found",
+    "notFoundText": "It may have been closed, expired or removed.",
+    "bannerClosed": "This job is closed and no longer accepts applications.",
+    "bannerDraft": "This job is a draft. Only you can see it.",
+    "location": "Location",
+    "experience": "Experience",
+    "category": "Category",
+    "posted": "Posted",
+    "expires": "Expires",
+    "views": "Views",
+    "applicants": "Applicants",
+    "postedBy": "Posted by",
+    "description": "Description",
+    "requirements": "Requirements",
+    "similar": "Similar jobs",
+    "noSimilar": "No similar jobs yet",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "alreadyApplied": "Already applied",
+    "viewApplicants": "View applicants ({{count}})",
+    "noSalary": "Salary not specified"
+  },
+  "apply": {
+    "title": "Apply: {{title}}",
+    "phone": "Phone",
+    "years": "Years of experience (optional)",
+    "motivation": "Motivation",
+    "motivationHint": "Tell the employer why you are a good fit",
+    "cv": "CV (optional)",
+    "drop": "Drag a file here or click to choose",
+    "cvRules": "PDF, DOC or DOCX, up to 5 MB",
+    "removeFile": "Remove",
+    "submit": "Send application",
+    "success": "Application sent!"
+  }
+}

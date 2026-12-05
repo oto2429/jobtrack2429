@@ -1,0 +1,55 @@
+<section class="auth">
+  <div class="card auth__card">
+    <h1>{{ 'auth.verifyTitle' | translate }}</h1>
+    <p class="text-muted">{{ 'auth.verifyText' | translate: { email: email() } }}</p>
+
+    @if (message(); as m) {
+      <div class="notice" [class.notice--error]="m.kind === 'error'" [class.notice--info]="m.kind === 'info'" role="alert">
+        {{ m.text }}
+      </div>
+    }
+
+    <form class="auth__form" (submit)="$event.preventDefault(); submit()">
+      <div class="code" role="group" [attr.aria-label]="'auth.verifyTitle' | translate">
+        @for (i of indexes; track i) {
+          <input
+            #box
+            class="input code__box"
+            type="text"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            autocomplete="one-time-code"
+            [attr.maxlength]="i === 0 ? 6 : 1"
+            [attr.aria-label]="'auth.digitLabel' | translate: { n: i + 1 }"
+            (input)="onInput(i, $event)"
+            (keydown)="onKeydown(i, $event)"
+            (paste)="onPaste(i, $event)"
+            (focus)="onFocus($event)"
+          />
+        }
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--lg" [disabled]="!complete() || submitting()">
+        {{ 'auth.confirm' | translate }}
+      </button>
+    </form>
+
+    <div class="resend">
+      @if (canResend()) {
+        <button type="button" class="btn btn--outline" [disabled]="cooldown() > 0 || resending()" (click)="resend()">
+          @if (cooldown() > 0) {
+            {{ 'auth.resendIn' | translate: { seconds: cooldown() } }}
+          } @else {
+            {{ 'auth.resend' | translate }}
+          }
+        </button>
+      } @else {
+        <p class="text-muted">{{ 'auth.resendNeedPassword' | translate }}</p>
+      }
+    </div>
+
+    <p class="auth__foot">
+      <a routerLink="/login" queryParamsHandling="preserve">{{ 'auth.backToLogin' | translate }}</a>
+    </p>
+  </div>
+</section>

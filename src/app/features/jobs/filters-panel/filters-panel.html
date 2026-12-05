@@ -1,0 +1,157 @@
+<div class="card fp">
+  <div class="fp__head">
+    <h2 class="fp__title">{{ 'filters.title' | translate }}</h2>
+    @if (hasActive()) {
+      <button type="button" class="fp__clear" (click)="cleared.emit()">{{ 'common.clearAll' | translate }}</button>
+    }
+  </div>
+
+  <!-- Sort and urgent -->
+  <div class="fp__group">
+    <label class="field__label" for="fp-sort">{{ 'filters.sortBy' | translate }}</label>
+    <select id="fp-sort" class="select" (change)="onSort($event)">
+      @for (s of sortOptions; track s) {
+        <option [value]="s" [selected]="(filters().sortBy ?? 'newest') === s">{{ ('enums.sortBy.' + s) | translate }}</option>
+      }
+    </select>
+
+    <label class="fp__check fp__check--switch">
+      <input type="checkbox" [checked]="filters().isUrgent === true" (change)="onUrgent($event)" />
+      <span>{{ 'filters.urgentOnly' | translate }}</span>
+      @if (counts(); as c) {
+        <span class="fp__count">{{ c.urgentCount }}</span>
+      }
+    </label>
+  </div>
+
+  <!-- Salary -->
+  <fieldset class="fp__group">
+    <legend class="field__label">{{ 'filters.salary' | translate }}</legend>
+    <div class="fp__salary">
+      <input
+        class="input"
+        type="number"
+        min="0"
+        inputmode="numeric"
+        [placeholder]="'filters.min' | translate"
+        [attr.aria-label]="'filters.min' | translate"
+        [value]="minText()"
+        (input)="onMin($event)"
+      />
+      <span aria-hidden="true">–</span>
+      <input
+        class="input"
+        type="number"
+        min="0"
+        inputmode="numeric"
+        [placeholder]="'filters.max' | translate"
+        [attr.aria-label]="'filters.max' | translate"
+        [value]="maxText()"
+        (input)="onMax($event)"
+      />
+    </div>
+    <input
+      type="range"
+      class="fp__range"
+      min="0"
+      [max]="sliderMax"
+      step="100"
+      [value]="minSlider()"
+      [attr.aria-label]="'filters.min' | translate"
+      (input)="onMinSlider($event)"
+    />
+    <input
+      type="range"
+      class="fp__range"
+      min="0"
+      [max]="sliderMax"
+      step="100"
+      [value]="maxSlider()"
+      [attr.aria-label]="'filters.max' | translate"
+      (input)="onMaxSlider($event)"
+    />
+  </fieldset>
+
+  <!-- Job type -->
+  <fieldset class="fp__group">
+    <legend class="field__label">{{ 'filters.jobType' | translate }}</legend>
+    @for (t of jobTypes; track t) {
+      <label class="fp__check">
+        <input type="checkbox" [checked]="filters().jobTypes?.includes(t) ?? false" (change)="toggleJobType(t)" />
+        <span>{{ ('enums.jobType.' + t) | translate }}</span>
+        @if (counts(); as c) {
+          <span class="fp__count">{{ c.jobTypes[t] ?? 0 }}</span>
+        }
+      </label>
+    }
+  </fieldset>
+
+  <!-- Experience -->
+  <fieldset class="fp__group">
+    <legend class="field__label">{{ 'filters.experience' | translate }}</legend>
+    @for (e of experienceLevels; track e) {
+      <label class="fp__check">
+        <input type="checkbox" [checked]="filters().experienceLevels?.includes(e) ?? false" (change)="toggleExperience(e)" />
+        <span>{{ ('enums.experienceLevel.' + e) | translate }}</span>
+        @if (counts(); as c) {
+          <span class="fp__count">{{ c.experienceLevels[e] ?? 0 }}</span>
+        }
+      </label>
+    }
+  </fieldset>
+
+  <!-- Work mode -->
+  <fieldset class="fp__group">
+    <legend class="field__label">{{ 'filters.workMode' | translate }}</legend>
+    @for (m of workModes; track m) {
+      <label class="fp__check">
+        <input type="checkbox" [checked]="filters().workModes?.includes(m) ?? false" (change)="toggleWorkMode(m)" />
+        <span>{{ ('enums.workMode.' + m) | translate }}</span>
+        @if (counts(); as c) {
+          <span class="fp__count">{{ c.workModes[m] ?? 0 }}</span>
+        }
+      </label>
+    }
+  </fieldset>
+
+  <!-- Category (single choice) -->
+  <fieldset class="fp__group">
+    <legend class="field__label">{{ 'filters.category' | translate }}</legend>
+    <div class="fp__cats">
+      @for (c of categories; track c) {
+        <button
+          type="button"
+          class="fp__cat"
+          [class.is-active]="filters().category === c"
+          [attr.aria-pressed]="filters().category === c"
+          (click)="pickCategory(c)"
+        >
+          <span>{{ ('enums.category.' + c) | translate }}</span>
+          @if (counts(); as k) {
+            <span class="fp__count">{{ k.categories[c] ?? 0 }}</span>
+          }
+        </button>
+      }
+    </div>
+  </fieldset>
+
+  <!-- City -->
+  <div class="fp__group">
+    <label class="field__label" for="fp-city">{{ 'filters.city' | translate }}</label>
+    <input
+      id="fp-city"
+      class="input"
+      type="text"
+      list="fp-cities"
+      autocomplete="off"
+      [placeholder]="'filters.cityPlaceholder' | translate"
+      [value]="cityText()"
+      (input)="onCity($event)"
+    />
+    <datalist id="fp-cities">
+      @for (c of cities; track c) {
+        <option [value]="c"></option>
+      }
+    </datalist>
+  </div>
+</div>

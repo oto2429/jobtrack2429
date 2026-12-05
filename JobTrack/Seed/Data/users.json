@@ -1,0 +1,182 @@
+[
+  {
+    "email": "nino.beridze@example.com",
+    "firstName": "Nino",
+    "lastName": "Beridze",
+    "phone": "+995555010101",
+    "city": "Tbilisi",
+    "headline": "Engineering Manager",
+    "about": "Building backend teams and products for more than ten years.",
+    "isEmailConfirmed": true
+  },
+  {
+    "email": "giorgi.kapanadze@example.com",
+    "firstName": "Giorgi",
+    "lastName": "Kapanadze",
+    "phone": "+995555020202",
+    "city": "Tbilisi",
+    "headline": "Marketing Lead",
+    "about": "Growth and performance marketing for local startups.",
+    "isEmailConfirmed": true
+  },
+  {
+    "email": "mariam.lomidze@example.com",
+    "firstName": "Mariam",
+    "lastName": "Lomidze",
+    "phone": "+995555030303",
+    "city": "Batumi",
+    "headline": "Product Designer",
+    "about": "I design clean and accessible interfaces for web and mobile.",
+    "isEmailConfirmed": true
+  },
+  {
+    "email": "davit.gelashvili@example.com",
+    "firstName": "Davit",
+    "lastName": "Gelashvili",
+    "phone": "+995555040404",
+    "city": "Kutaisi",
+    "headline": "Operations Manager",
+    "about": "Support and people operations in fast-growing companies.",
+    "isEmailConfirmed": true
+  },
+  {
+    "email": "ana.tsiklauri@example.com",
+    "firstName": "Ana",
+    "lastName": "Tsiklauri",
+    "phone": "+995555050505",
+    "city": "Tbilisi",
+    "headline": "Finance and Data Analyst",
+    "about": "Turning financial data into clear decisions.",
+    "isEmailConfirmed": true
+  },
+  {
+    "email": "luka.jgenti@example.com",
+    "firstName": "Luka",
+    "lastName": "Jgenti",
+    "phone": "+995555060606",
+    "city": "Tbilisi",
+    "headline": "Junior Developer",
+    "about": "Recently graduated and looking for the first job.",
+    "isEmailConfirmed": false
+  },
+  {
+    "email": "tamar.khutsishvili@example.com",
+    "firstName": "Tamar",
+    "lastName": "Khutsishvili",
+    "phone": "+995555070707",
+    "city": "Tbilisi",
+    "headline": "HR Business Partner",
+    "about": "Helping teams hire and grow great people.",
+    "isEmailConfirmed": true
+  },
+  {
+    "email": "levan.maisuradze@example.com",
+    "firstName": "Levan",
+    "lastName": "Maisuradze",
+    "phone": "+995555080808",
+    "city": "Batumi",
+    "headline": "Sales Director",
+    "about": "Twelve years in B2B sales and hospitality along the Black Sea coast.",
+    "isEmailConfirmed": true
+  },
+  {
+    "email": "nana.chkheidze@example.com",
+    "firstName": "Nana",
+    "lastName": "Chkheidze",
+    "phone": "+995555090909",
+    "city": "Tbilisi",
+    "headline": "Customer Success Lead",
+    "about": "Building support teams that customers love.",
+    "isEmailConfirmed": true
+  },
+  {
+    "email": "irakli.tabatadze@example.com",
+    "firstName": "Irakli",
+    "lastName": "Tabatadze",
+    "phone": "+995555101010",
+    "city": "Tbilisi",
+    "headline": "CTO",
+    "about": "Leading engineering and product at a growing software company.",
+    "isEmailConfirmed": true
+  },
+  {
+    "email": "salome.janelidze@example.com",
+    "firstName": "Salome",
+    "lastName": "Janelidze",
+    "phone": "+995555111111",
+    "city": "Tbilisi",
+    "headline": "UX Researcher",
+    "about": "Turning user interviews into better products.",
+    "isEmailConfirmed": true
+  },
+  {
+    "email": "zurab.kvaratskhelia@example.com",
+    "firstName": "Zurab",
+    "lastName": "Kvaratskhelia",
+    "phone": "+995555121212",
+    "city": "Kutaisi",
+    "headline": "Finance Manager",
+    "about": "Budgeting, auditing and financial control for regional companies.",
+    "isEmailConfirmed": true
+  },
+  {
+    "email": "keti.abashidze@example.com",
+    "firstName": "Keti",
+    "lastName": "Abashidze",
+    "phone": "+995555131313",
+    "city": "Tbilisi",
+    "headline": "Content Strategist",
+    "about": "Stories and campaigns that people actually read.",
+    "isEmailConfirmed": true
+  },
+  {
+    "email": "otar.mamulashvili@example.com",
+    "firstName": "Otar",
+    "lastName": "Mamulashvili",
+    "phone": "+995555141414",
+    "city": "Poti",
+    "headline": "Logistics Coordinator",
+    "about": "Moving goods through the Poti port quickly and safely.",
+    "isEmailConfirmed": true
+  },
+  {
+    "email": "beka.chikovani@example.com",
+    "firstName": "Beka",
+    "lastName": "Chikovani",
+    "phone": "+995555151515",
+    "city": "Tbilisi",
+    "headline": "Civil Engineer",
+    "about": "Site supervision and structural design for residential projects.",
+    "isEmailConfirmed": true
+  },
+  {
+    "email": "sandro.kiknadze@example.com",
+    "firstName": "Sandro",
+    "lastName": "Kiknadze",
+    "phone": "+995555161616",
+    "city": "Tbilisi",
+    "headline": "Computer Science Student",
+    "about": "Third-year student looking for a first internship.",
+    "isEmailConfirmed": true
+  },
+  {
+    "email": "mariami.gogoladze@example.com",
+    "firstName": "Mariami",
+    "lastName": "Gogoladze",
+    "phone": "+995555171717",
+    "city": "Batumi",
+    "headline": "Hospitality Graduate",
+    "about": "Recent graduate with hotel and restaurant experience.",
+    "isEmailConfirmed": true
+  },
+  {
+    "email": "elene.giorgadze@example.com",
+    "firstName": "Elene",
+    "lastName": "Giorgadze",
+    "phone": "+995555181818",
+    "city": "Tbilisi",
+    "headline": "Recent Graduate",
+    "about": "Just finished my studies and still need to confirm my email.",
+    "isEmailConfirmed": false
+  }
+]
